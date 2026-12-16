@@ -1,0 +1,2 @@
+- Upgrading to Android 17.
+- Updating the dependencies.

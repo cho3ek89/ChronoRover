@@ -7,6 +7,7 @@ namespace ChronoRover.Desktop;
 
 [SuppressMessage("ReSharper", "ArrangeTypeModifiers")]
 [SuppressMessage("ReSharper", "ClassNeverInstantiated.Global")]
+[SuppressMessage("ReSharper", "ConvertToStaticClass")]
 [SuppressMessage("ReSharper", "MemberCanBePrivate.Global")]
 sealed class Program
 {
