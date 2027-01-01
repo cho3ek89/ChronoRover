@@ -1,19 +1,17 @@
 ## Conventions
 
 ### Issues
-Formulate issue titles in the imperative. Keep them plain and simple.\
-They should be in the following format:\
-`[ISSUE_TYPE] ISSUE_TITLE` (e.g. **[Feature] Do this and that** or **[Bug] Fix this and that**)
+Formulate issue titles in the imperative. \
+Keep them plain and simple, e.g. **Do this and that** or **Fix this and that**.
 
-Provide as much detail as possible in the descriptions.
+Provide as many details as possible in the descriptions.
 
 ### Pull requests
 Keep one issue per pull request!
 
 Squashing commits before the merge is a must!
 
-Pull request titles should match their corresponding issue titles:\
-`[ISSUE_TYPE] ISSUE_TITLE` (e.g. **[Feature] Do this and that** or **[Bug] Fix this and that**)
+Pull request titles should match their corresponding issue titles, e.g. **Do this and that** or **Fix this and that**.
 
 The description can be left empty.
 
