@@ -2,7 +2,7 @@
 name: Bug report
 about: Report a bug in the application
 title: ''
-type: Feature
+type: Bug
 labels: bug
 assignees: ''
 
