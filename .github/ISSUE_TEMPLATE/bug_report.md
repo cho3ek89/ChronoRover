@@ -1,7 +1,8 @@
 ---
 name: Bug report
 about: Report a bug in the application
-title: '[Bug] '
+title: ''
+type: Feature
 labels: bug
 assignees: ''
 
