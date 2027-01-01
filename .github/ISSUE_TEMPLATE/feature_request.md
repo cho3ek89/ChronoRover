@@ -1,7 +1,8 @@
 ---
 name: Feature request
 about: Suggest an idea for the application
-title: '[Feature] '
+title: ''
+type: Feature
 labels: enhancement
 assignees: ''
 
