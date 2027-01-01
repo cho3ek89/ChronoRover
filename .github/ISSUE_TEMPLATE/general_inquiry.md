@@ -1,7 +1,8 @@
 ---
 name: General inquiry
 about: Provide general inquiry or feedback
-title: '[General] '
+title: ''
+type: Task
 labels: question
 assignees: ''
 
