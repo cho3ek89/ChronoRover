@@ -1,26 +1,90 @@
 using ChronoRover.Models;
+using ChronoRover.Models.Messages;
 using ChronoRover.Providers.Settings;
+
+using CommunityToolkit.Mvvm.Messaging;
+
+using Microsoft.Extensions.Logging;
 
 using SoundFlow.Structs;
 
 using System;
-using System.Threading;
 
 namespace ChronoRover.Services.Settings;
 
-public class SettingsManager(ISettingsProvider settingsProvider) : ISettingsManager
+public class SettingsManager(
+    IDefaultSignalTypeProvider defaultSignalTypeProvider,
+    ISettingsStreamer settingsStreamer,
+    IMessenger messenger,
+    ILogger<SettingsManager> logger) : ISettingsManager
 {
+    private SignalType _signalType = defaultSignalTypeProvider.GetSignalType();
+
     public SignalType SignalType
     {
-        get => Interlocked.CompareExchange(ref field, default, default);
+        get => _signalType;
         set
         {
-            Interlocked.Exchange(ref field, value);
-            OnSignalTypeChanged?.Invoke(this, EventArgs.Empty);
+            if (_signalType == value)
+                return;
+
+            var prevValue = _signalType;
+            _signalType = value;
+
+            messenger.Send(new SignalTypeChangedMessage(value, prevValue));
+
+            SaveSettings();
         }
-    } = settingsProvider.GetSignalType();
+    }
 
-    public AudioFormat AudioFormat { get; } = settingsProvider.GetAudioFormat();
+    public AudioFormat AudioFormat
+    {
+        get
+        {
+            var format = AudioFormat.Broadcast;
+            format.SampleRate = 44100;
+            return format;
+        }
+    }
 
-    public event EventHandler OnSignalTypeChanged;
+    public void Initialize()
+    {
+        try
+        {
+            if (settingsStreamer.IsSettingsFilePresent())
+            {
+                logger.LogDebug("Loading settings from file.");
+
+                var settings = settingsStreamer.Load();
+                _signalType = settings.SignalType;
+            }
+            else
+            {
+                logger.LogDebug("Settings file not found. Saving defaults.");
+
+                SaveSettings();
+            }
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, "Initializing settings failed.");
+        }
+    }
+
+    private void SaveSettings()
+    {
+        try
+        {
+            logger.LogDebug("Saving settings to file.");
+
+            settingsStreamer.Save(new AppSettings
+            {
+                SignalType = _signalType
+            });
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, "Saving settings failed.");
+        }
+    }
 }

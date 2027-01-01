@@ -1,7 +1,7 @@
+using ChronoRover.Models.Messages;
 using ChronoRover.Providers.Wave;
 using ChronoRover.Services.Settings;
 using ChronoRover.Services.Wave;
-using ChronoRover.UI.Models.Messages;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;

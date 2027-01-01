@@ -2,7 +2,7 @@ using CommunityToolkit.Mvvm.Messaging.Messages;
 
 using System;
 
-namespace ChronoRover.UI.Models.Messages;
+namespace ChronoRover.Models.Messages;
 
 public class ErrorMessage(string title, Exception value)
     : ValueChangedMessage<(string, Exception)>((title, value))

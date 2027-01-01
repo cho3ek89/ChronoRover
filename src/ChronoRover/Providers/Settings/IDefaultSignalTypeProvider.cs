@@ -1,12 +1,8 @@
 using ChronoRover.Models;
 
-using SoundFlow.Structs;
-
 namespace ChronoRover.Providers.Settings;
 
-public interface ISettingsProvider
+public interface IDefaultSignalTypeProvider
 {
-    AudioFormat GetAudioFormat();
-
     SignalType GetSignalType();
 }

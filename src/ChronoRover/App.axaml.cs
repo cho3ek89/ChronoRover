@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 
+using ChronoRover.Models.Messages;
 using ChronoRover.Providers.Settings;
 using ChronoRover.Providers.Signal;
 using ChronoRover.Providers.Time;
@@ -14,7 +15,6 @@ using ChronoRover.UI.Dialogs.Views;
 using ChronoRover.UI.Info.ViewModels;
 using ChronoRover.UI.Info.Views;
 using ChronoRover.UI.Localization;
-using ChronoRover.UI.Models.Messages;
 using ChronoRover.UI.Settings.ViewModels;
 using ChronoRover.UI.Settings.Views;
 using ChronoRover.UI.Shell.ViewModels;
@@ -34,6 +34,7 @@ using SoundFlow.Abstracts;
 using SoundFlow.Backends.MiniAudio;
 
 using System;
+using System.IO;
 using System.Threading.Tasks;
 
 namespace ChronoRover;
@@ -60,6 +61,9 @@ public class App : Application
 
         var stringLocalizer = services.GetRequiredService<IStringLocalizer<App>>();
         Localizer<App>.Initialize(stringLocalizer);
+
+        var settingsManager = services.GetRequiredService<ISettingsManager>();
+        settingsManager.Initialize();
 
         ConfigureExceptionHandling(services);
 
@@ -141,7 +145,15 @@ public class App : Application
 
         services.AddSingleton<IMessenger, WeakReferenceMessenger>();
 
-        services.AddTransient<ISettingsProvider, DefaultSettingsProvider>();
+        services.AddTransient<IDefaultSignalTypeProvider, DefaultSignalTypeProvider>();
+        var settingsDirectory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "ChronoRover");
+        services.AddTransient<IAppSettingsValidator, AppSettingsValidator>();
+        services.AddTransient<ISettingsStreamer, SettingsStreamer>(serviceProvider =>
+            new SettingsStreamer(
+                serviceProvider.GetRequiredService<IAppSettingsValidator>(),
+                settingsDirectory));
         services.AddSingleton<ISettingsManager, SettingsManager>();
 
         // It has to be added from factory lambda, otherwise it crashes Native AOT execution!
