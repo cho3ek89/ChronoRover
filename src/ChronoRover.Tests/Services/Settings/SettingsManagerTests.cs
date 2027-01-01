@@ -1,8 +1,8 @@
 using ChronoRover.Models;
+using ChronoRover.Models.Messages;
 using ChronoRover.Providers.Settings;
 using ChronoRover.Services.Settings;
 using ChronoRover.Tests.TestUtils;
-using ChronoRover.UI.Models.Messages;
 
 using CommunityToolkit.Mvvm.Messaging;
 

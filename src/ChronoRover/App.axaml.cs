@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 
+using ChronoRover.Models.Messages;
 using ChronoRover.Providers.Settings;
 using ChronoRover.Providers.Signal;
 using ChronoRover.Providers.Time;
@@ -14,7 +15,6 @@ using ChronoRover.UI.Dialogs.Views;
 using ChronoRover.UI.Info.ViewModels;
 using ChronoRover.UI.Info.Views;
 using ChronoRover.UI.Localization;
-using ChronoRover.UI.Models.Messages;
 using ChronoRover.UI.Settings.ViewModels;
 using ChronoRover.UI.Settings.Views;
 using ChronoRover.UI.Shell.ViewModels;

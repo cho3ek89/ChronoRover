@@ -1,8 +1,6 @@
-using ChronoRover.Models;
-
 using CommunityToolkit.Mvvm.Messaging.Messages;
 
-namespace ChronoRover.UI.Models.Messages;
+namespace ChronoRover.Models.Messages;
 
 public class SignalTypeChangedMessage(SignalType newValue, SignalType oldValue)
     : ValueChangedMessage<(SignalType, SignalType)>((newValue, oldValue))

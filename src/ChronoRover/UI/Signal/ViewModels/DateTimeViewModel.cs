@@ -1,5 +1,5 @@
+using ChronoRover.Models.Messages;
 using ChronoRover.Providers.Time;
-using ChronoRover.UI.Models.Messages;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;

@@ -1,6 +1,6 @@
 using ChronoRover.Models;
+using ChronoRover.Models.Messages;
 using ChronoRover.Services.Settings;
-using ChronoRover.UI.Models.Messages;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;

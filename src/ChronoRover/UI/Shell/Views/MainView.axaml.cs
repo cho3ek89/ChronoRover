@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 
+using ChronoRover.Models.Messages;
 using ChronoRover.UI.Dialogs.ViewModels;
 using ChronoRover.UI.Dialogs.Views;
-using ChronoRover.UI.Models.Messages;
 using ChronoRover.UI.Shell.ViewModels;
 using ChronoRover.UI.Signal.Views;
 
