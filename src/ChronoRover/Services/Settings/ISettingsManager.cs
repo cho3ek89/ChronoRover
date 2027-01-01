@@ -2,8 +2,6 @@ using ChronoRover.Models;
 
 using SoundFlow.Structs;
 
-using System;
-
 namespace ChronoRover.Services.Settings;
 
 public interface ISettingsManager
@@ -12,5 +10,5 @@ public interface ISettingsManager
 
     AudioFormat AudioFormat { get; }
 
-    event EventHandler OnSignalTypeChanged;
+    void Initialize();
 }
