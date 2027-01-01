@@ -1,21 +1,11 @@
 using ChronoRover.Models;
 using ChronoRover.Providers.TimeZone;
 
-using SoundFlow.Structs;
-
 namespace ChronoRover.Providers.Settings;
 
-public class DefaultSettingsProvider(
-    ITimeZoneProvider timeZoneProvider) : ISettingsProvider
+public class DefaultSignalTypeProvider(
+    ITimeZoneProvider timeZoneProvider) : IDefaultSignalTypeProvider
 {
-    public AudioFormat GetAudioFormat()
-    {
-        var audioFormat = AudioFormat.Broadcast;
-        audioFormat.SampleRate = 44100;
-
-        return audioFormat;
-    }
-
     public SignalType GetSignalType()
     {
         var timeZone = timeZoneProvider.GetLocalTimeZone();

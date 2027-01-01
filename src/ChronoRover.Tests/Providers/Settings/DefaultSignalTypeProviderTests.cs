@@ -6,9 +6,6 @@ using Moq;
 
 using NUnit.Framework;
 
-using SoundFlow.Enums;
-using SoundFlow.Structs;
-
 using System;
 
 namespace ChronoRover.Tests.Providers.Settings;
@@ -17,24 +14,6 @@ namespace ChronoRover.Tests.Providers.Settings;
 public class DefaultSettingsProviderTests
 {
     [Test]
-    public void GetAudioFormatReturnsCorrectResult()
-    {
-        var settingsProvider = new DefaultSettingsProvider(Mock.Of<ITimeZoneProvider>());
-
-        var actualAudioFormat = settingsProvider.GetAudioFormat();
-
-        var expectedAudioFormat = new AudioFormat
-        {
-            Format = SampleFormat.S16,
-            Channels = 1,
-            Layout = ChannelLayout.Mono,
-            SampleRate = 44100,
-        };
-
-        Assert.That(actualAudioFormat, Is.EqualTo(expectedAudioFormat));
-    }
-
-    [Test]
     [TestCaseSource(nameof(GetSignalTypeReturnsCorrectResultTestData))]
     public void GetSignalTypeReturnsCorrectResult(double offset, SignalType expectedSignalType)
     {
@@ -42,9 +21,9 @@ public class DefaultSettingsProviderTests
         timeZoneProviderMock.Setup(s => s.GetLocalTimeZone())
             .Returns(TimeZoneInfo.CreateCustomTimeZone("id", TimeSpan.FromHours(offset), "", ""));
 
-        var settingsProvider = new DefaultSettingsProvider(timeZoneProviderMock.Object);
+        var provider = new DefaultSignalTypeProvider(timeZoneProviderMock.Object);
 
-        var actualSignalType = settingsProvider.GetSignalType();
+        var actualSignalType = provider.GetSignalType();
 
         Assert.That(actualSignalType, Is.EqualTo(expectedSignalType));
     }
